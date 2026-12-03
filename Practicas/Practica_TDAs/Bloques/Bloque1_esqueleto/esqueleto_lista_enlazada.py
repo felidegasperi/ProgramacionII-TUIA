@@ -1,0 +1,97 @@
+from typing import Any
+
+class _Nodo:
+    def __init__(self, dato: Any = None, prox=None):
+        self.dato = dato
+        self.prox = prox
+
+    def __str__(self) -> str:
+        return str(self.dato)
+
+class ListaEnlazada:
+    def __init__(self) -> None:
+        """Crea una lista enlazada vacia"""
+        self.prim = None        # referencia al primer nodo
+        self.len = 0            # cant de elementos de la lista
+
+    def __str__(self) -> str:
+        elementos = []
+        actual = self.prim
+        while actual is not None:
+            elementos.append(str(actual.dato))
+            actual = actual.prox
+        lista_final = " -> ".join(elementos)
+        return str(lista_final)
+
+    def __len__(self):
+        return self.len
+
+    def insert(self, i: int, x: Any) -> None:
+        """Inserta el elemento x en la posición i.
+        Si la posición es inválida, imprime un error y retorna inmediatamente."""
+
+        if i < 0 or i > self.len:
+            print("Posicion Invalida")
+            return
+
+        nuevo = _Nodo(x)
+
+        if i == 0:
+            #Inserta el novo al principio
+            nuevo.prox = self.prim
+            self.prim = nuevo
+        else:
+            #buscar el nodo anteriori a la posicion deseada
+            n_ant = self.prim
+            for _ in range(1, i):
+                if n_ant is None:
+                    return
+                n_ant = n_ant.prox
+                # intercalar el nuevo nodo
+            if n_ant is not None:
+                nuevo.prox = n_ant.prox
+                n_ant.prox = nuevo
+        self.len += 1
+
+    def pop(self, i: int | None = None) -> Any:
+        """Elimina el nodo de la posición i y devuelve el dato contenido.
+        Si i está fuera de rango, muestra un mensaje de error y retorna
+        inmediatamente. Si no se recibe la posición, elimina y devuelve
+        el último elemento."""
+        if i is None:
+            i = self.len - 1
+
+        if i < 0 or i >= self.len:
+            print("posicion fuera de rango")
+            return
+
+        if i == 0:
+            assert self.prim is not None
+            dato = self.prim.dato
+            self.prim = self.prim.prox
+        else:
+            n_ant = self.prim
+            assert n_ant is not None
+            n_act = n_ant.prox
+            for _ in range(1, i):
+                assert n_act is not None
+                n_ant = n_act
+                n_act = n_ant.prox
+
+            assert n_act is not None
+            dato = n_act.dato
+            n_ant.prox = n_act.prox 
+
+        self.len -= 1 
+        return dato
+
+
+    # def remove(self, x: Any) -> None:
+    #     """Borra la primera aparición del valor x en la lista.
+    #     Si x no está en la lista, imprime un mensaje de error y retorna
+    #     inmediatamente."""        
+
+    #     if self.len == 0:
+    #         print("La lista esta vacia")
+    #         return
+        
