@@ -86,12 +86,56 @@ class ListaEnlazada:
         return dato
 
 
-    # def remove(self, x: Any) -> None:
-    #     """Borra la primera aparición del valor x en la lista.
-    #     Si x no está en la lista, imprime un mensaje de error y retorna
-    #     inmediatamente."""        
+    def remove(self, x: Any) -> None:
+        """Borra la primera aparición del valor x en la lista.
+        Si x no está en la lista, imprime un mensaje de error y retorna
+        inmediatamente."""        
 
-    #     if self.len == 0:
-    #         print("La lista esta vacia")
-    #         return
+        if self.prim is None:
+            print("La lista esta vacia")
+            return
+        elif self.prim.dato == x:
+            self.prim = self.prim.prox
+        else:
+            n_ant = self.prim
+            n_act = n_ant.prox
+            assert n_act is not None
+
+            while n_act.prox is not None and n_act.dato != x:
+                n_ant = n_act
+                n_act = n_ant.prox
+
+            if n_act is None:
+                print("El elemento no se encuentra en la lista")
+                return
+            
+            n_ant.prox = n_act.prox
+        self.len -= 1
+
+
+    def append(self, x: Any) -> None:
         
+        nuevo = _Nodo(x)
+        if self.prim is None:
+            assert self.prim is not None
+            self.prim.prox = nuevo
+        else:
+            n_ant = self.prim
+            while n_ant.prox is not None:
+                n_ant = n_ant.prox
+            n_ant.prox = nuevo
+
+            self.len += 1
+
+    def index(self, x: Any) -> int | None:
+        n_act = self.prim
+        pos = 0
+
+        while n_act is not None:
+            if n_act.dato == x:
+                return pos
+            n_act = n_act.prox
+            pos += 1
+
+        print("El elemento no esta en la lista")
+        return None
