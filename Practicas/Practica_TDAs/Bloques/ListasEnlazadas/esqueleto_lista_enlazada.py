@@ -114,7 +114,8 @@ class ListaEnlazada:
 
 
     def append(self, x: Any) -> None:
-        
+        """Agrega un elemento al final de la lista.
+        Si la lista esta vacia, lo agrega en la primera posicion."""
         nuevo = _Nodo(x)
         if self.prim is None:
             assert self.prim is not None
@@ -128,6 +129,7 @@ class ListaEnlazada:
             self.len += 1
 
     def index(self, x: Any) -> int | None:
+        """Devuelve la poscion del elemento x en la lista. Si no se encuentra, se imprime un error."""
         n_act = self.prim
         pos = 0
 
@@ -141,6 +143,7 @@ class ListaEnlazada:
         return None
 
     def marcar_todos(self, buscado: Any, nuevo: Any) -> None:
+        """Reemplaza todas las apariciones de buscado por nuevo. No cambia la cantidad de nodos de la lista"""
         if self.prim is None:
             return
         else: 
@@ -161,6 +164,8 @@ class ListaEnlazada:
 # print(lista1)
 
     def sacar_menores_que(self, limite: int) -> int:
+        """Elimina de la lista a todos los numeros estrictamente menores que Limite, recorriendo una sola
+        vez la lista. Devuelve cuantos elementos quito."""
         contador = 0
         if self.prim is None:
             print("la lista esta vacia")
