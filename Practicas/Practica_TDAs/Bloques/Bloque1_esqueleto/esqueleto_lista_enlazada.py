@@ -139,3 +139,51 @@ class ListaEnlazada:
 
         print("El elemento no esta en la lista")
         return None
+
+    def marcar_todos(self, buscado: Any, nuevo: Any) -> None:
+        if self.prim is None:
+            return
+        else: 
+            n_ant = self.prim
+            while n_ant is not None:
+                if n_ant.dato == buscado:
+                    n_ant.dato = nuevo
+                n_ant = n_ant.prox
+
+# lista1 = ListaEnlazada()
+# lista1.insert(0,"buscado")
+# lista1.append("usado")
+# lista1.append("buscado")
+# lista1.append("usado")
+# lista1.append("buscado")
+# lista1.marcar_todos("buscado", "nuevo")
+
+# print(lista1)
+
+    def sacar_menores_que(self, limite: int) -> int:
+        contador = 0
+        if self.prim is None:
+            print("la lista esta vacia")
+            return 0
+        else:
+            while self.prim is not None and self.prim.dato < limite:
+                self.prim = self.prim.prox
+                contador += 1
+                self.len -= 1
+
+            if self.prim is not None:
+                n_ant = self.prim
+                n_act = n_ant.prox
+                
+                while n_act is not None:
+                    if limite > n_act.dato:
+                        n_ant.prox = n_act.prox
+                        n_act = n_ant.prox
+                        contador += 1
+                        self.len -= 1
+                    else:
+                        n_ant = n_act
+                        n_act = n_ant.prox
+            return contador
+
+    
