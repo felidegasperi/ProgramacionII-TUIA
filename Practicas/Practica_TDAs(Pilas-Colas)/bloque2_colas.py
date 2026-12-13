@@ -21,7 +21,7 @@ class Cola:
                     # cuando hay muchos elementos, la cola va a tardar mas en mover todos los elementos, ya que
                     # es de tiempo lineal, en cambio si utilizamos listas enlazadas, lo podemos convertir en tiempo constante
     
-def atender_todos(cola : Cola) -> None:
+def atender_todos(cola ) -> None:
     while cola.isEmpty() != True:
         persona = cola.remove()
         print(f"Atendido: {persona}")

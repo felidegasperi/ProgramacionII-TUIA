@@ -1,6 +1,6 @@
 from typing import Any
 
-class _Nodo:
+class _Nodo():
     def __init__(self, dato: Any = None, prox = None) -> None:
         self.dato = dato
         self.prox = prox
