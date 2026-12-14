@@ -1,3 +1,5 @@
+from typing import Any
+
 class Tree:
     def __init__(self, cargo, left = None, right = None):
         self.cargo = cargo
@@ -65,14 +67,67 @@ class Tree:
             else:
                 return (self.left.contiene(dato) or self.right.contiene(dato))
         
+    def suma(self) -> int:
+        cant = self.cargo
+        if self.left is not None:
+            cant += self.left.suma()
+        if self.right is not None:
+            cant += self.right.suma()
+        return cant
 
+    def maximo(self) -> int:
+        cant = self.cargo
+        if self.left is not None:
+            cant = max(cant, self.left.maximo())
+        if self.right is not None:
+            cant = max(cant, self.right.maximo())
+        return cant
+# fin bloque 2
+
+#comienzo bloque 3
+def pre_orden(arbol : Tree) -> None:
+    if arbol is not None:
+        print(arbol.cargo)
+        pre_orden(arbol.left)
+        pre_orden(arbol.right)
+
+def in_orden(arbol: Tree) -> None:
+    if arbol is not None:
+        in_orden(arbol.left)
+        print(arbol.cargo)
+        in_orden(arbol.right)
+
+def post_orden(arbol: Tree) -> None:
+    if arbol is not None:
+        post_orden(arbol.left)
+        post_orden(arbol.right)
+        print(arbol.cargo)
+
+def en_lista(arbol: Tree) -> Any:
+    if arbol is not None:
+        lista = en_lista(arbol.left) + [arbol.cargo] + en_lista(arbol.right)
+        return lista
+    else:
+        return []
+
+# def es_par(arbol: Tree) -> list:
+#     lista = []
+#     pares = []
+#     if arbol is not None:
+#         lista = lista + en_lista(arbol)
+#     for i in range(lista):
+#         if lista[i] % 2 == 0:
+#             pares.append(i)
+#     return pares
                 
-
+                
 def esta_vacio(arbol) -> bool:
     if arbol is None:
         return True
     else:
         return False
+
+
 
 # izq = Tree("helecho")
 # der = Tree("Potus")
@@ -99,3 +154,13 @@ def esta_vacio(arbol) -> bool:
 
 #ej5
 vivero = Tree("Vivero", Tree("Interior", Tree("Sombra",Tree("Helecho"),Tree("Potus")), Tree("Cactus")), Tree("Exterior", Tree("Arbustos"), Tree("Arboles", Tree("Jacaranda"))))
+
+#ej11
+estantes = Tree(12, Tree(30, Tree(5), Tree(18)),Tree(7,None,Tree(40)))
+
+#ej14
+# print(pre_orden(vivero))
+# print("--------------")
+# print(in_orden(vivero))
+# print("--------------")
+# print(post_orden(vivero))
